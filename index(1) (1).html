@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <title>SufSal – Blandade produkter</title>
+  <style>
+    :root{--blue:#155eef;--navy:#102a56;--pale:#eef5ff;--ink:#17243a;--muted:#61718a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7faff}
+    header{background:white;border-bottom:1px solid #e4ecf7;position:sticky;top:0;z-index:5}
+    .bar{max-width:1120px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .logo{font-size:27px;font-weight:800;letter-spacing:-1px;color:var(--blue)}
+    .cart{border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 15px;font-weight:700}
+    main{max-width:1120px;margin:auto;padding:24px 20px 60px}
+    .hero{background:linear-gradient(120deg,#eaf2ff,#d8e7ff);border-radius:24px;padding:38px 28px;margin:12px 0 26px}
+    .hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;color:var(--navy)}
+    .hero p{font-size:17px;line-height:1.5;max-width:560px;color:#425675}
+    .search{width:100%;padding:14px 16px;border:1px solid #d5dfed;border-radius:13px;font-size:16px;margin:0 0 22px}
+    h2{font-size:23px;margin:22px 0 14px}
+    .categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+    .chip{border:1px solid #d5e2f5;background:white;border-radius:999px;padding:9px 14px;color:#29446b}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{background:white;border:1px solid #e4ecf7;border-radius:18px;padding:16px;box-shadow:0 4px 16px #163c7008}
+    .picture{height:145px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:48px}
+    .card h3{margin:13px 0 6px}
+    .price{font-weight:800;color:var(--blue);font-size:18px}
+    .hint{color:var(--muted);font-size:13px;line-height:1.45}
+    .add{width:100%;margin-top:12px;padding:11px;border:0;border-radius:11px;background:var(--blue);color:white;font-weight:700}
+    footer{text-align:center;padding:26px 18px;color:var(--muted);font-size:13px}
+    #cartInfo{margin:10px 0 20px;padding:12px 14px;background:white;border:1px solid #e4ecf7;border-radius:12px;display:none}
+    @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:28px 20px}}
+    @media(max-width:430px){main{padding:16px 14px 40px}.bar{padding:13px 14px}.grid{grid-template-columns:1fr}.picture{height:130px}.hero{border-radius:18px}}
+  </style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">SufSal</div><button class="cart" onclick="showCart()">🛒 Varukorg (<span id="count">0</span>)</button></div></header>
+<main>
+  <section class="hero">
+    <h1>Välkommen till SufSal</h1>
+    <p>Smarta prylar och utvalda favoriter på ett och samma ställe. Upptäck butiken!</p>
+  </section>
+  <input id="search" class="search" type="search" placeholder="Sök produkter..." aria-label="Sök produkter" oninput="filterProducts()">
+  <div class="categories"><span class="chip">Alla produkter</span><span class="chip">Teknik</span><span class="chip">Hem</span><span class="chip">Fritid</span></div>
+  <h2>Populära produkter</h2>
+  <p class="hint">Demoprodukter – byt ut namn, bilder och priser innan butiken publiceras.</p>
+  <div id="cartInfo" role="status"></div>
+  <section class="grid" id="products">
+    <article class="card" data-name="Trådlösa hörlurar">
+      <div class="picture">🎧</div><h3>Trådlösa hörlurar</h3><div class="price">Exempelpris: 199 kr</div><p class="hint">Exempelprodukt. Pris och leverans behöver bekräftas.</p><button class="add" onclick="addToCart('Trådlösa hörlurar')">Lägg i varukorg</button>
+    </article>
+    <article class="card" data-name="Mobilhållare">
+      <div class="picture">📱</div><h3>Mobilhållare</h3><div class="price">Exempelpris: 79 kr</div><p class="hint">Exempelprodukt. Pris och leverans behöver bekräftas.</p><button class="add" onclick="addToCart('Mobilhållare')">Lägg i varukorg</button>
+    </article>
+    <article class="card" data-name="LED-lampa">
+      <div class="picture">💡</div><h3>LED-lampa</h3><div class="price">Exempelpris: 129 kr</div><p class="hint">Exempelprodukt. Pris och leverans behöver bekräftas.</p><button class="add" onclick="addToCart('LED-lampa')">Lägg i varukorg</button>
+    </article>
+  </section>
+</main>
+<footer>© SufSal · Demo-butik. Ingen riktig betalning eller beställning görs på den här sidan.</footer>
+<script>
+  let cart=[];
+  function addToCart(name){cart.push(name);document.getElementById('count').textContent=cart.length;const box=document.getElementById('cartInfo');box.style.display='block';box.textContent=name+' har lagts i varukorgen. Detta är bara en demo.'}
+  function showCart(){const box=document.getElementById('cartInfo');box.style.display='block';box.textContent=cart.length?'I varukorgen: '+cart.join(', '):'Varukorgen är tom.'}
+  function filterProducts(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(card=>{card.style.display=card.dataset.name.toLowerCase().includes(q)?'':'none'})}
+</script>
+</body>
+</html>
